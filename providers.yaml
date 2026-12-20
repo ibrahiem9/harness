@@ -1,0 +1,59 @@
+# Model backends. Names of env vars only — values live in ~/.config/harness/secrets.env (0600).
+# anthropic_base_url: what Claude Code talks to (Anthropic Messages API).
+# openai_base_url:    provider endpoint; codex_base_url optionally selects a Responses endpoint.
+# codex_via: litellm -> Codex (>=0.146 speaks ONLY the OpenAI Responses API) reaches this provider through the locally managed
+#   LiteLLM proxy, which translates /v1/responses -> the provider's chat API.
+#   Claude Code and OpenCode still talk to the provider directly. `direct` = provider serves /v1/responses itself.
+# Verify base URLs and model ids with `harness models <provider>` before relying on a profile.
+providers:
+  anthropic: {kind: native}
+  openai:    {kind: native}
+  zhipu:
+    name: Zhipu GLM
+    anthropic_base_url: https://open.bigmodel.cn/api/anthropic
+    openai_base_url: https://open.bigmodel.cn/api/paas/v4
+    env_key: ZHIPU_API_KEY
+    codex_via: litellm
+  moonshot:
+    name: Moonshot Kimi
+    anthropic_base_url: https://api.moonshot.ai/anthropic
+    openai_base_url: https://api.moonshot.ai/v1
+    env_key: MOONSHOT_API_KEY
+    codex_via: litellm
+  deepseek:
+    name: DeepSeek
+    codex_base_url: https://api.deepseek.com
+    anthropic_base_url: https://api.deepseek.com/anthropic
+    openai_base_url: https://api.deepseek.com
+    env_key: DEEPSEEK_API_KEY
+    codex_via: direct
+  dashscope:
+    name: Alibaba Qwen (DashScope intl)
+    anthropic_base_url: https://dashscope-intl.aliyuncs.com/apps/anthropic
+    openai_base_url: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+    env_key: DASHSCOPE_API_KEY
+    codex_via: litellm
+  vllm:
+    name: Local vLLM
+    # set VLLM_BASE_URL in secrets.env (e.g. http://10.0.0.5:8000); vLLM >= 0.10 serves /v1/messages too
+    anthropic_base_url: "${VLLM_BASE_URL}"
+    openai_base_url: "${VLLM_BASE_URL}/v1"
+    env_key: VLLM_API_KEY
+    codex_via: direct   # vLLM serves /v1/responses natively (recent versions)
+  litellm:
+    name: LiteLLM (local adapter, only for vLLM hosts without /v1/messages)
+    anthropic_base_url: http://127.0.0.1:4000
+    openai_base_url: http://127.0.0.1:4000/v1
+    env_key: LITELLM_MASTER_KEY
+    optional: true
+
+# A profile = provider + model ids. `small` is what Claude Code's haiku-class alias maps to.
+# Model ids below are placeholders from public listings — confirm with `harness models <provider>`.
+profiles:
+  native:   {provider: native}
+  glm:      {provider: zhipu,     model: glm-5,             small: glm-4.7-flash}
+  kimi:     {provider: moonshot,  model: kimi-k2.5,         small: kimi-k2.5}
+  deepseek: {cli: codex, provider: deepseek,  model: deepseek-flash,     small: deepseek-flash, reasoning: high}
+  qwen:     {provider: dashscope, model: qwen3-coder-plus,  small: qwen-flash}
+  vllm:     {provider: vllm,      model: "${VLLM_MODEL}",   small: "${VLLM_MODEL}", compact_instructions: true}
+  litellm:  {provider: litellm,   model: "${VLLM_MODEL}",   small: "${VLLM_MODEL}", compact_instructions: true}

@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "${HARNESS_PYTHON:-python3}" -m harness_cli subagent "$@"

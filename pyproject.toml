@@ -1,0 +1,91 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "harness-cli"
+version = "0.3.0"
+description = "Shared configuration and resumable sessions across coding-agent CLIs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md", "library/LICENSES/*"]
+authors = [{name = "Ibrahiem M"}]
+dependencies = ["PyYAML>=6,<7", "tomlkit>=0.12,<1"]
+classifiers = ["Operating System :: POSIX :: Linux", "Operating System :: MacOS", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Repository = "https://github.com/ibrahiem9/harness"
+
+[project.scripts]
+harness = "harness_cli.cli:main"
+handoff = "harness_cli.cli:handoff_main"
+memsync = "harness_cli.cli:memsync_main"
+harness-subagent = "harness_cli.cli:subagent_main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harness_cli"]
+exclude = ["**/__pycache__", "**/*.pyc", "**/*.pyo"]
+include = [
+    "/src/harness_cli/*.py",
+    "/src/harness_cli/templates/*.yaml",
+    "/src/harness_cli/templates/*.md",
+    "/src/harness_cli/templates/instructions/*.md",
+    "/src/harness_cli/templates/instructions/environment.yaml",
+    "/src/harness_cli/resources/bin/handoff",
+    "/src/harness_cli/resources/bin/harness-subagent",
+    "/src/harness_cli/resources/bin/memsync",
+    "/src/harness_cli/resources/shell/harness.sh",
+    "/src/harness_cli/resources/hooks/*.sh",
+    "/src/harness_cli/resources/hooks/lib/*.sh",
+    "/src/harness_cli/resources/hooks/pre-tool-use/*.sh",
+    "/src/harness_cli/resources/hooks/session-start/*.sh",
+    "/src/harness_cli/resources/skills/planning/SKILL.md",
+    "/src/harness_cli/resources/skills/testing/SKILL.md",
+    "/src/harness_cli/resources/skills/lessons/SKILL.md",
+    "/src/harness_cli/resources/library/tdd/**",
+    "/src/harness_cli/resources/library/research/**",
+    "/src/harness_cli/resources/library/write-a-prd/**",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/harness_cli/*.py",
+    "/src/harness_cli/templates/*.yaml",
+    "/src/harness_cli/templates/*.md",
+    "/src/harness_cli/templates/instructions/*.md",
+    "/src/harness_cli/templates/instructions/environment.yaml",
+    "/src/harness_cli/resources/bin/handoff",
+    "/src/harness_cli/resources/bin/harness-subagent",
+    "/src/harness_cli/resources/bin/memsync",
+    "/src/harness_cli/resources/shell/harness.sh",
+    "/src/harness_cli/resources/hooks/*.sh",
+    "/src/harness_cli/resources/hooks/lib/*.sh",
+    "/src/harness_cli/resources/hooks/pre-tool-use/*.sh",
+    "/src/harness_cli/resources/hooks/session-start/*.sh",
+    "/src/harness_cli/resources/skills/planning/SKILL.md",
+    "/src/harness_cli/resources/skills/testing/SKILL.md",
+    "/src/harness_cli/resources/skills/lessons/SKILL.md",
+    "/src/harness_cli/resources/library/tdd/**",
+    "/src/harness_cli/resources/library/research/**",
+    "/src/harness_cli/resources/library/write-a-prd/**",
+    "/tests/test_*.py",
+    "/scripts/audit_release.py",
+    "/scripts/smoke_wheel.py",
+    "/scripts/smoke_issues.py",
+    "/docs/configuration.md",
+    "/docs/compatibility.md",
+    "/docs/migration.md",
+    "/docs/releasing.md",
+    "/docs/issues.md",
+    "/docs/issues-adapters.md",
+    "/docs/issues-validation.md",
+    "/docs/issues-live-validation.json",
+    "/README.md",
+    "/LICENSE",
+    "/THIRD_PARTY.md",
+    "/pyproject.toml",
+    "/bin/harness",
+    "/bin/harness-subagent",
+    "/shell/harness.sh",
+]

@@ -1,0 +1,3 @@
+[submodule "library/excalidraw-diagram"]
+	path = library/excalidraw-diagram
+	url = https://github.com/coleam00/excalidraw-diagram-skill.git

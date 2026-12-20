@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Write / show / clear the cwd's session handoff (CURRENT.md). Used by every agent CLI on this machine.
+set -euo pipefail
+. "$(dirname "$0")/../hooks/lib/handoff.sh"
+
+usage() {
+  echo "usage: handoff write|show|current|clear|template [cwd]"
+  echo "  write     markdown on stdin (empty stdin → git-status snapshot)"
+  echo "  show      print CURRENT.md"
+  echo "  current   print path to CURRENT.md"
+  echo "  clear     remove CURRENT.md after the next session consumed it"
+  echo "  template  print the expected sections"
+  exit "${1:-2}"
+}
+
+cmd="${1:-}"; shift || true
+cwd="${1:-$PWD}"
+
+case "$cmd" in
+  -h|--help) usage 0 ;;
+  write)
+    body="$(cat)"
+    [ -n "$body" ] || body="$(handoff_snapshot_body "$cwd")"
+    handoff_write "$cwd" "$body"
+    ;;
+  show)
+    dir="$(handoff_dir "$cwd")"
+    [ -f "$dir/CURRENT.md" ] || { echo "no handoff for $cwd" >&2; exit 1; }
+    cat "$dir/CURRENT.md"
+    ;;
+  current)
+    echo "$(handoff_dir "$cwd")/CURRENT.md"
+    ;;
+  clear)
+    dir="$(handoff_dir "$cwd")"
+    rm -f "$dir/CURRENT.md" "$dir/.over" "$dir/.nagged" "$dir/.stop-nagged"
+    echo "cleared $dir/CURRENT.md"
+    ;;
+  template) handoff_template ;;
+  *) usage 2 >&2 ;;
+esac

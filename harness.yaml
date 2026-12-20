@@ -1,0 +1,16 @@
+# Non-secret defaults. Local config.yaml recursively merges mappings; lists replace.
+skills:
+  enabled: [planning, testing, lessons]
+hooks:
+  enabled: [memory-pointer]
+  timeout: 5
+codex: {}
+claude: {}
+delegation:
+  profiles: [deepseek]
+agents_md:
+  max_bytes: 12000
+memory:
+  max_inject_bytes: 8192
+permissions:
+  import_claude: false

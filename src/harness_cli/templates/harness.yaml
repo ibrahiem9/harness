@@ -1,0 +1,19 @@
+schema_version: 1
+skills:
+  enabled: [planning, testing, lessons]
+hooks:
+  enabled: [memory-pointer]
+  timeout: 5
+  git_guardrails: false
+  context_budget: false
+codex: {}
+claude: {}
+delegation:
+  profiles: [deepseek]
+agents_md:
+  max_bytes: 24000
+memory:
+  max_inject_bytes: 8192
+  sync: false
+permissions:
+  import_claude: false

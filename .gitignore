@@ -1,0 +1,18 @@
+# rendered outputs and runtime state — never committed
+build/
+state/
+# secrets live in ~/.config/harness/secrets.env, never here
+*.env
+!build/env/.gitkeep
+# tooling payloads
+**/node_modules/
+**/.venv/
+**/__pycache__/
+*.bak*
+
+dist/
+*.egg-info/
+
+# personal knowledge and runtime data never belong in this repo
+legacy/
+memory/
